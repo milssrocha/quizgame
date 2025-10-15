@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Romantic Quiz 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Roboto', sans-serif;
+    background: #d0edff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .heart-bg {
+    position: absolute;
+    font-size: 20px;
+    color: rgba(0, 150, 255, 0.25);
+    animation: float linear infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) translateX(0) rotate(0deg); }
+    50% { transform: translateY(50vh) translateX(20px) rotate(15deg); }
+    100% { transform: translateY(-10vh) translateX(-10px) rotate(0deg); }
+  }
+
+  .computer-window {
+    background: linear-gradient(145deg, #b0d9ff, #e0f7ff);
+    border: 4px solid #7ec0ff;
+    border-radius: 20px;
+    width: 750px;
+    max-width: 95%;
+    min-height: 650px;
+    box-shadow: 0 0 25px #7ec0ff, 0 0 60px #a0e0ff;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+  }
+
+  .window-top {
+    width: 100%;
+    height: 35px;
+    background: linear-gradient(145deg, #99d6ff, #c0ebff);
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    font-weight: bold;
+    color: #003366;
+    box-shadow: inset 0 -2px 5px rgba(0,0,0,0.1);
+  }
+
+  .window-buttons span {
+    margin: 0 5px;
+    cursor: pointer;
+    padding: 3px 6px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+  }
+
+  .window-buttons span:hover {
+    background: #66c0ff;
+    color: #fff;
+    box-shadow: 0 0 8px #66c0ff;
+  }
+
+  .menu {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin: 25px 0;
+  }
+
+  .menu-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .menu-item img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 25px;
+    box-shadow: 0 0 15px #66c0ff;
+    margin-bottom: 10px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .menu-item img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px #66c0ff, 0 0 40px #99e6ff;
+  }
+
+  .menu-item button {
+    background: #66c0ff;
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    font-size: 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: bold;
+    box-shadow: 0 0 15px #66c0ff;
+  }
+
+  .menu-item button:hover {
+    background: #99e6ff;
+    color: #003366;
+    box-shadow: 0 0 30px #66c0ff, 0 0 40px #99e6ff;
+    transform: scale(1.1);
+  }
+
+  .neon-poem {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    color: #66c0ff;
+    text-shadow:
+      0 0 5px #66c0ff,
+      0 0 10px #66c0ff,
+      0 0 20px #99e6ff,
+      0 0 30px #99e6ff;
+    margin-bottom: 25px;
+    line-height: 1.5em;
+  }
+
+  .quiz-container {
+    display: none;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 650px;
+  }
+
+  .question {
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .options button {
+    display: block;
+    width: 100%;
+    background: #99e6ff;
+    border: none;
+    border-radius: 25px;
+    padding: 14px;
+    margin: 6px 0;
+    font-size: 17px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+  }
+
+  .options button:hover {
+    background: #66c0ff;
+    color: white;
+    transform: scale(1.03);
+  }
+
+  .feedback {
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    height: 28px;
+    color: #003366;
+  }
+
+  .next-btn, .back-btn {
+    align-self: center;
+    padding: 10px 22px;
+    border: none;
+    background: #66c0ff;
+    color: white;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 18px;
+    display: none;
+    box-shadow: 0 0 15px #66c0ff;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+  }
+
+  .next-btn:hover, .back-btn:hover {
+    background: #99e6ff;
+    color: #003366;
+    box-shadow: 0 0 30px #66c0ff, 0 0 40px #99e6ff;
+    transform: scale(1.05);
+  }
+
+  .score {
+    font-size: 20px;
+    text-align: center;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #003366;
+  }
+
+  .result {
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 20px;
+    color: #003366;
+  }
+
+  .progress-container {
+    width: 100%;
+    background: #cce7ff;
+    border-radius: 25px;
+    overflow: hidden;
+    height: 20px;
+    margin-bottom: 15px;
+    box-shadow: inset 0 0 5px #66c0ff;
+  }
+
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #66c0ff;
+    border-radius: 25px;
+    transition: width 0.5s ease;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="computer-window">
+  <div class="window-top">
+    <span>Quiz Game 💖</span>
+    <div class="window-buttons">
+      <span>-</span>
+      <span>□</span>
+      <span>✖</span>
+    </div>
+  </div>
+
+  <div id="menuContainer">
+    <div class="menu">
+      <div class="menu-item">
+        <img src="photo1.jpeg" alt="Photo1">
+        <button onclick="startQuiz('me')">About Me</button>
+      </div>
+      <div class="menu-item">
+        <img src="photo2.jpeg" alt="Photo2">
+        <button onclick="startQuiz('us')">About Us</button>
+      </div>
+    </div>
+
+    <div class="neon-poem">
+      چودھویں کا چاند ہو یا آفتاب ہو؟<br>
+      جو بھی ہو، خدا کی قسم، لاجواب ہو
+    </div>
+  </div>
+
+  <!-- Quiz About Me -->
+  <div class="quiz-container" id="quizMe">
+    <div class="score" id="scoreMe">Score: 0</div>
+    <div class="progress-container"><div class="progress-bar" id="progressMe"></div></div>
+    <div class="question" id="questionMe"></div>
+    <div class="options" id="optionsMe"></div>
+    <div class="feedback" id="feedbackMe"></div>
+    <button class="next-btn" id="nextBtnMe" onclick="nextQuestion('me')">➡️ Next</button>
+    <button class="back-btn" onclick="backToMenu()">Back to Main Menu</button>
+    <div class="result" id="resultMe"></div>
+  </div>
+
+  <!-- Quiz About Us -->
+  <div class="quiz-container" id="quizUs">
+    <div class="score" id="scoreUs">Score: 0</div>
+    <div class="progress-container"><div class="progress-bar" id="progressUs"></div></div>
+    <div class="question" id="questionUs"></div>
+    <div class="options" id="optionsUs"></div>
+    <div class="feedback" id="feedbackUs"></div>
+    <button class="next-btn" id="nextBtnUs" onclick="nextQuestion('us')">➡️ Next</button>
+    <button class="back-btn" onclick="backToMenu()">Back to Main Menu</button>
+    <div class="result" id="resultUs"></div>
+  </div>
+</div>
+
+<!-- Floating hearts -->
+<script>
+  for(let i=0;i<20;i++){
+    const heart = document.createElement('div');
+    heart.className='heart-bg';
+    heart.style.left=Math.random()*100+'vw';
+    heart.style.fontSize=(10+Math.random()*25)+'px';
+    heart.style.animationDuration=(4+Math.random()*5)+'s';
+    heart.innerHTML='💙';
+    document.body.appendChild(heart);
+  }
+</script>
+
+<script>
+const quizzes = {
+  me: {
+    questions: [
+      {q:"How do I usually show affection?", options:["Through compliments","Through teasing","By helping you","Through hugs and cuddles"], answer:1},
+      {q:"What kind of text would make me smile instantly?", options:["A funny meme","A random “I miss you”","A long love paragraph","A picture of you"], answer:3},
+      {q:"How do I like my coffee?", options:["Black","With milk","With sugar and cream","I don’t like coffee"], answer:0},
+      {q:"What time do I usually go to sleep?", options:["Before 10 PM","Around midnight","After 1 AM","Never, I’m a vampire"], answer:1},
+      {q:"What color do I wear the most?", options:["Black","White","Pink","Blue"], answer:0},
+      {q:"If I could meet any artist, who would it be?", options:["Taylor Swift","Zack Knight","Billie Eilish","Drake"], answer:1},
+      {q:"What’s my zodiac sign?", options:["Aries","Cancer","Libra","Capricorn"], answer:3},
+      {q:"What’s something I can’t stand?", options:["Lies","Loud chewing","Being ignored","Cold weather"], answer:0},
+      {q:"What’s my favorite color?", options:["Pink","Black","Blue","Beige"], answer:0},
+      {q:"What’s my favorite flower?", options:["Roses","Tulips","Lilies","Sunflowers"], answer:0},
+      {q:"What’s my favorite season?", options:["Summer","Autumn","Winter","Spring"], answer:0},
+      {q:"What’s my favorite movie genre?", options:["Romance","Comedy","Thriller","Drama"], answer:2},
+      {q:"BONUS: What do I like the most about your appearance?", options:["Your smile","Your eyes","Your hair","Your style"], answer:null}
+    ],
+    score:0,
+    current:0,
+    feedbackEl:"feedbackMe",
+    questionEl:"questionMe",
+    optionsEl:"optionsMe",
+    scoreEl:"scoreMe",
+    nextBtn:"nextBtnMe",
+    resultEl:"resultMe",
+    progressEl:"progressMe"
+  },
+  us: {
+    questions:[
+      {q:"Who messages first most of the time?", options:["Milena","Anand"], answer:1},
+      {q:"Who says “I miss you” more often?", options:["Milena","Anand"], answer:1},
+      {q:"Who stays up later texting?", options:["Milena","Anand"], answer:1},
+      {q:"Who takes longer to reply?", options:["Milena","Anand"], answer:1},
+      {q:"Who flirts more in our chats?", options:["Milena","Anand"], answer:0},
+      {q:"Who gets jealous faster?", options:["Milena","Anand"], answer:0},
+      {q:"Who sends more emojis?", options:["Milena","Anand"], answer:1},
+      {q:"Who’s more romantic?", options:["Milena","Anand"], answer:0},
+      {q:"Who’s more dramatic when we can’t talk?", options:["Milena","Anand"], answer:0},
+      {q:"Who remembers dates or little details better?", options:["Milena","Anand"], answer:0},
+      {q:"Who teases the other more?", options:["Milena","Anand"], answer:1},
+      {q:"Who says “I love you” first?", options:["Milena","Anand"], answer:1},
+      {q:"Who would cry first if we finally met in person?", options:["Milena","Anand"], answer:0},
+      {q:"Who has the better sense of humor?", options:["Milena","Anand"], answer:1},
+      {q:"Who would plan our first real date better?", options:["Milena","Anand"], answer:0}
+    ],
+    score:0,
+    current:0,
+    feedbackEl:"feedbackUs",
+    questionEl:"questionUs",
+    optionsEl:"optionsUs",
+    scoreEl:"scoreUs",
+    nextBtn:"nextBtnUs",
+    resultEl:"resultUs",
+    progressEl:"progressMe"
+  }
+}
+
+function startQuiz(type){
+  document.getElementById("menuContainer").style.display="none";
+  document.getElementById("quiz"+(type==="me"?"Me":"Us")).style.display="flex";
+  showQuestion(type);
+}
+
+function backToMenu(){
+  document.getElementById("quizMe").style.display="none";
+  document.getElementById("quizUs").style.display="none";
+  document.getElementById("menuContainer").style.display="block";
+  quizzes.me.score=0; quizzes.me.current=0;
+  quizzes.us.score=0; quizzes.us.current=0;
+  document.getElementById('scoreMe').innerText='Score: 0';
+  document.getElementById('scoreUs').innerText='Score: 0';
+  document.getElementById('progressMe').style.width='0%';
+  document.getElementById('progressUs').style.width='0%';
+}
+
+
+function showQuestion(type){
+  const quiz=quizzes[type];
+  if(quiz.current>=quiz.questions.length){
+    showResult(type);
+    return;
+  }
+  const q=quiz.questions[quiz.current];
+  document.getElementById(quiz.questionEl).innerText=q.q;
+  const optionsDiv=document.getElementById(quiz.optionsEl);
+  optionsDiv.innerHTML="";
+  q.options.forEach((opt,i)=>{
+    const btn=document.createElement("button");
+    btn.innerText=opt;
+    btn.onclick=()=>selectAnswer(type,i);
+    optionsDiv.appendChild(btn);
+  });
+  document.getElementById(quiz.feedbackEl).innerText="";
+  document.getElementById(quiz.nextBtn).style.display="none";
+  updateProgress(type);
+}
+
+function selectAnswer(type, selected){
+  const quiz = quizzes[type];
+  const q = quiz.questions[quiz.current];
+  if(q.answer === null || selected === q.answer){
+    document.getElementById(quiz.feedbackEl).innerText = "✅ Correct!";
+    quiz.score++;
+  } else {
+    document.getElementById(quiz.feedbackEl).innerText = "❌ Wrong!";
+  }
+
+  // Special messages
+  if(type==="me" && quiz.current===12){
+    document.getElementById(quiz.feedbackEl).innerText = "AHA! All options are correct, I love everything about your appearance!";
+  }
+
+  document.getElementById(quiz.scoreEl).innerText = "Score: " + quiz.score;
+  document.getElementById(quiz.nextBtn).style.display = "inline-block";
+  // Disable options
+  document.getElementById(quiz.optionsEl).querySelectorAll("button").forEach(btn=>btn.disabled=true);
+}
+
+function nextQuestion(type){
+  const quiz=quizzes[type];
+  quiz.current++;
+  showQuestion(type);
+}
+
+function showResult(type){
+  const quiz = quizzes[type];
+  let message = "";
+
+  if(type === "me"){
+    if(quiz.score = 8,9,10,11){
+      message = "💖 You are an amazing boyfriend!";
+    }
+  } else {
+    if(quiz.score = 1,2,3,4,5,6,7){
+      message = "You better be kidding me";
+    }
+  }
+
+  document.getElementById(quiz.questionEl).innerText = "";
+  document.getElementById(quiz.optionsEl).innerHTML = "";
+  document.getElementById(quiz.feedbackEl).innerText = "";
+  document.getElementById(quiz.nextBtn).style.display = "none";
+  document.getElementById(quiz.resultEl).innerText = `🎉 Quiz Finished! Your score: ${quiz.score}/${quiz.questions.length}\n${message}`;
+}
+
+function updateProgress(type){
+  const quiz=quizzes[type];
+  const progress=(quiz.current/quiz.questions.length)*100;
+  document.getElementById(quiz.progressEl).style.width=progress+"%";
+}
+
+</script>
+
+</body>
+</html>
